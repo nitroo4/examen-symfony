@@ -1,0 +1,88 @@
+{{ form_start(form, {'attr': {'class': 'modern-form'}}) }}
+
+<div class="form-field">
+    {{ form_label(form.titre, 'Titre de la campagne', {'label_attr': {'class': 'form-label'}}) }}
+    {{ form_widget(form.titre, {'attr': {'class': 'form-input', 'placeholder': 'Ex: Campagne dans le campus'}}) }}
+    {{ form_errors(form.titre) }}
+</div>
+
+<div class="form-field">
+    {{ form_label(form.ville, 'Ville', {'label_attr': {'class': 'form-label'}}) }}
+    {{ form_widget(form.ville, {'attr': {'class': 'form-input', 'placeholder': 'Ex: Antananarivo'}}) }}
+    {{ form_errors(form.ville) }}
+</div>
+
+<div class="form-field">
+    {{ form_label(form.date, 'Date', {'label_attr': {'class': 'form-label'}}) }}
+    {{ form_widget(form.date, {'attr': {'class': 'form-input'}}) }}
+    {{ form_errors(form.date) }}
+</div>
+
+<div class="form-actions">
+    <button type="submit" class="btn-submit">{{ button_label|default('Enregistrer') }}</button>
+</div>
+
+{{ form_end(form) }}
+
+<style>
+.modern-form {
+    max-width: 400px; /* réduit la largeur */
+    margin: 2rem auto;
+    padding: 1.5rem; /* réduit le padding */
+    background-color: #f8f8f8;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem; /* réduit l'espacement entre champs */
+}
+
+.form-label {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.form-input {
+    padding: 0.6rem 0.9rem; /* réduit le padding */
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.form-input:focus {
+    border-color: #e63946;
+    box-shadow: 0 0 4px rgba(230, 57, 70, 0.4);
+    outline: none;
+}
+
+.form-errors, .form-error {
+    color: #e63946;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.7rem; /* plus petit bouton */
+    background-color: #e63946;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #d62828;
+    box-shadow: 0 3px 10px rgba(230, 57, 70, 0.25);
+}
+</style>

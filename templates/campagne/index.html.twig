@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Campagne index{% endblock %}
+
+{% block body %}
+
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-5 fw-bold">Campagnes en cours</h1>
+        <a href="{{ path('app_campagne_new') }}" class="btn btn-primary">Créer une nouvelle campagne</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Titre</th>
+                    <th scope="col">Ville</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+           <tbody>
+                {% for campagne in campagnes %}
+                    <tr class="align-middle" style="vertical-align: middle;">
+                        <td>{{ campagne.id }}</td>
+                        <td>{{ campagne.titre }}</td>
+                        <td>{{ campagne.ville }}</td>
+                        <td>{{ campagne.date }}</td>
+                        <td>
+                            <div class="d-flex gap-2 align-items-center">
+                                <a href="{{ path('app_campagne_show', {'id': campagne.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                                <a href="{{ path('app_campagne_edit', {'id': campagne.id}) }}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Aucune campagne trouvée</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+
+        </table>
+    </div>
+</section>
+
+{% endblock %}

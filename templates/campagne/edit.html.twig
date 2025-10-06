@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Campagne{% endblock %}
+
+{% block body %}
+<div class="form-container">
+    <div class="form-header">
+        <h1 class="page-title">Modifier la Campagne</h1>
+    </div>
+
+    {{ include('campagne/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    {{ include('campagne/_delete_form.html.twig') }}
+</div>
+
+<style>
+/* Container du formulaire */
+.form-container {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #f8f8f8;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header avec titre et bouton retour */
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.back-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #e63946;
+    color: #e63946;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.back-circle:hover {
+    background-color: #e63946;
+    color: #fff;
+}
+
+/* Titre de page */
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+/* Boutons du formulaire */
+.btn-submit {
+    width: 100%;
+    padding: 0.85rem;
+    background-color: #e63946;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #d62828;
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+}
+</style>
+{% endblock %}
